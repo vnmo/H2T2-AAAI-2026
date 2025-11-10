@@ -150,48 +150,6 @@ for k=1:repeats
         w = w./max(max(w)); % For numerical stability before normalisation
         w = w./sum(sum(w)); % Normalisation.
 
-
-        %% Old code. wrong pseudocodeupdation
-        % if (isOffload)
-        %     %% Compute pseudo Losses for each expert
-        %     pseudoloss = zeros(numGrids,numGrids);
-        %
-        %     % Middle rectange: Offload
-        %     pseudoloss(1:idx,idx+1:numGrids) = beta;
-        %
-        %     if(zeta<=epsilon) % Offload for exploration. Pseudoloss=0 otherwise
-        %
-        %         % Bottom Triangle: FP or TP
-        %         % ft >= upper threshold
-        %         % LocalPrediction = 1
-        %         % Cost only for false positives
-        %         if(trueClass==0)        % False positive
-        %             phi_t = costFP;
-        %             for i=1:idx
-        %                 pseudoloss(i,i:idx) = phi_t/epsilon;
-        %             end
-        %         end
-        %
-        %         % Top triangle: FN or TN
-        %         % ft < lower threshold
-        %         % LocalPrediction = 0
-        %         % Cost only for false negatives
-        %         if(trueClass==1)
-        %             phi_t = costFN;
-        %             for i=idx+1:numGrids
-        %                 pseudoloss(i,i:numGrids) = phi_t/epsilon;
-        %             end
-        %         end
-        %         % elseif(zeta > epsilon)
-        %         %     pseudoloss(i,j) = 0;
-        %     end
-        %     %% Weight updation
-        %     w = w .* exp(-1*eta*pseudoloss);
-        %
-        %     w = w./max(max(w)); % For numerical stability before normalisation
-        %     w = w./sum(sum(w)); % Normalisation.
-        % end
-
     end
 
     if(size(groundTruth,1)~=size(predictedClass,1))

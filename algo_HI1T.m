@@ -113,38 +113,6 @@ for k=1:repeats
         w=w/sum(w.*l); % Scale it so that the integral (weighted average) is 1.
 
 
-        %
-        % % Update Weights %OLD CODE. Deprecated on July 2025
-        % if (offloaded==1)
-        %     if(isDuplicate==1)
-        %         w=w.*(exp(-1*eta*((b<=x)*(classMax ~= classId) + (b>x)*beta) ));
-        %     else
-        %         N=N+1;
-        %         temp=zeros(1,N);
-        %         temp(1:i0-1)=b(1:i0-1);
-        %         temp(i0)=x;             %Add new boundary
-        %         temp(i0+1:N)=b(i0:end); %Rightshift interval boundaries
-        %         b=temp;                 %Update interval boundaries
-        %
-        %         l=b-[b0 b(1:end-1)];    %Update interval lengths
-        %
-        %         for i=N:-1:1
-        %             if(i>i0) % all Intervals above x (where a new interval boundary is created)
-        %                 w(i)=w(i-1)*(exp(-1*eta*beta));                         %Offload cost of beta
-        %             else     % all Intervals below x
-        %                 if(z==1)
-        %                     w(i)=w(i)*(exp(-1*eta*(classMax~=classId)/epsilon)); %Local Processing cost of Yt/epsilon
-        %                     % ELSE Condition has zero added loss so can be ignored
-        %                     %                         else
-        %                     %                             w(i)=w(i)*(exp(0));
-        %                 end
-        %             end
-        %         end
-        %     end
-        %     w=w/sum(w.*l);
-        % end
-        %
-
     end
 
     if(size(CLASSID,1)~=size(predictedClass,1))
